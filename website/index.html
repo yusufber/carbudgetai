@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarBudgetAI - Akıllı Araç Değerleme</title>
+    <meta name="description" content="Yapay zeka ile saniyeler içinde aracınızın değerini öğrenin. Fotoğraf çekin, analizi görün.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <div class="container nav-content">
+            <a href="index.html" class="logo">CarBudgetAI <span style="font-size: 0.6em; opacity: 0.8; font-weight: 400;">by Grizm</span></a>
+            <div class="nav-links">
+                <a href="#features">Özellikler</a>
+                <a href="privacy.html">Gizlilik</a>
+                <a href="terms.html">Kullanım Koşulları</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero container">
+        <h1>Aracınızın Değerini <br><span>Yapay Zeka</span> İle Keşfedin</h1>
+        <p class="hero-subtitle">CarBudgetAI, sadece bir fotoğraf ile aracınızın marka, model ve piyasa değerini saniyeler içinde analiz eder.</p>
+        <a id="downloadButton" href="#" class="cta-button">Hemen Başla</a>
+    </header>
+
+    <main class="container">
+        <section id="features" class="features">
+            <div class="feature-card glass">
+                <div class="feature-icon">📸</div>
+                <h3>Kolay Analiz</h3>
+                <p>Aracınızın bir fotoğrafını çekin veya galeriden yükleyin. Gerisini yapay zekamıza bırakın.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="feature-icon">🤖</div>
+                <h3>Akıllı Tanıma</h3>
+                <p>Gelişmiş görüntü işleme teknolojisi ile marka, model ve üretim yılı otomatik olarak tespit edilir.</p>
+            </div>
+            <div class="feature-card glass">
+                <div class="feature-icon">💰</div>
+                <h3>Fiyat Tahmini</h3>
+                <p>Güncel piyasa verilerini kullanarak aracınız için en doğru tahmini fiyat aralığını sunarız.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="index.html">Ana Sayfa</a>
+                <a href="privacy.html">Gizlilik Politikası</a>
+                <a href="terms.html">Kullanım Koşulları</a>
+            </div>
+            <p class="copyright">&copy; 2024 CarBudgetAI by Grizm. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('downloadButton').addEventListener('click', function(e) {
+            e.preventDefault();
+            var userAgent = navigator.userAgent || navigator.vendor || window.opera;
+
+            if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                // iOS - Direct App Store Protocol
+                window.location.href = "itms-apps://itunes.apple.com/app/id6470000000";
+                // Fallback for browsers
+                setTimeout(function() {
+                    window.location.href = "https://apps.apple.com/app/id6470000000";
+                }, 500);
+            } else if (/android/i.test(userAgent)) {
+                // Android - Direct Play Store Protocol
+                window.location.href = "market://details?id=com.example.carbudgetai";
+                // Fallback for browsers
+                setTimeout(function() {
+                    window.location.href = "https://play.google.com/store/apps/details?id=com.example.carbudgetai";
+                }, 500);
+            } else {
+                // Desktop
+                alert("Lütfen CarBudgetAI uygulamasını mobil cihazınızdan (App Store veya Play Store) indirin.");
+            }
+        });
+    </script>
+</body>
+</html>
